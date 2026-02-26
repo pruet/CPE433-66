@@ -17,6 +17,11 @@ namespace DNWS
       }
     }
 
+    private static string SafeTrim(string? s)
+    { 
+      return string.IsNullOrWhiteSpace(s) ? "-" : s.Trim(); 
+    }
+
     public void PreProcessing(HTTPRequest request)
     {
       if (statDictionary.ContainsKey(request.Url))
@@ -38,9 +43,9 @@ namespace DNWS
       sb.Append("<html><body><pre>");
       sb.AppendFormat("Client IP: {0}<br/>\n", endpoint.Address);
       sb.AppendFormat("Client Port: {0}<br/>\n", endpoint.Port);
-      sb.AppendFormat("Browser Information: {0}<br/>\n", request.getPropertyByKey("user-agent").Trim());
-      sb.AppendFormat("Accept Language: {0}<br/>\n", request.getPropertyByKey("accept-language").Trim());
-      sb.AppendFormat("Accept Encoding: {0}<br/>\n", request.getPropertyByKey("accept-encoding").Trim());
+      sb.AppendFormat("Browser Information: {0}<br/>\n", SafeTrim(request.getPropertyByKey("user-agent")));
+      sb.AppendFormat("Accept Language: {0}<br/>\n", SafeTrim(request.getPropertyByKey("accept-language")));
+      sb.AppendFormat("Accept Encoding: {0}<br/>\n", SafeTrim(request.getPropertyByKey("accept-encoding")));
 
       sb.Append("</pre></body></html>");
 
