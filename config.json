@@ -1,7 +1,7 @@
 ﻿{
     "DocumentRoot": ".",
     "Port": "8080",
-    "ThreadingMode": "Single",
+    "ThreadingMode": "multi",
     "Plugins" : [
         {
             "Path" : "stat",
@@ -24,7 +24,7 @@
         },
         {
             "Path" : "clientinfo",
-            "Class" : "DNWS.ClientInfoPlugin",
+            "Class" : "DNWS.ClientinfoPlugin",
             "Preprocessing" : "false",
             "Postprocessing" :"false"
         }
