@@ -24,7 +24,7 @@
         },
         {
             "Path" : "clientinfo",
-            "Class" : "DNWS.ClientInfoPlugin",
+            "Class" : "DNWS.ClientinfoPlugin",
             "Preprocessing" : "false",
             "Postprocessing" :"false"
         }
