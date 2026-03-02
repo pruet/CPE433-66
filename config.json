@@ -1,7 +1,7 @@
 ﻿{
     "DocumentRoot": ".",
     "Port": "8080",
-    "ThreadingMode": "Single",
+    "ThreadingMode": "multi",
     "Plugins" : [
         {
             "Path" : "stat",
