@@ -297,7 +297,17 @@ namespace DNWS
                     // Get one, show some info
                     _parent.Log("Client accepted:" + clientSocket.RemoteEndPoint.ToString());
                     HTTPProcessor hp = new HTTPProcessor(clientSocket, _parent);
-                    hp.Process();
+                    if (threadingMode.Equals("Multi"))
+                    {
+                        // Create a new thread for each client request
+                        Thread thread = new Thread(() => hp.Process());
+                        thread.Start();
+                    }
+                    else
+                    {
+                        // Single-threaded mode
+                        hp.Process();
+                    }
                 }
                 catch (Exception ex)
                 {
