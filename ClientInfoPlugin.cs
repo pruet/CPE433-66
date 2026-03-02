@@ -49,7 +49,7 @@ namespace DNWS
       return response;
     }
 
-
+//this make it show client information.
     public HTTPResponse PostProcessing(HTTPResponse response)
     {
       throw new NotImplementedException();
