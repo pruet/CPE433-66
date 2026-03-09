@@ -289,21 +289,22 @@ namespace DNWS
             serverSocket.Listen(5);
             _parent.Log("Server started at port " + _port + " in " + threadingMode + " threading mode.");
             while (true)
-            {
-                try
-                {
-                    // Wait for client
-                    clientSocket = serverSocket.Accept();
-                    // Get one, show some info
-                    _parent.Log("Client accepted:" + clientSocket.RemoteEndPoint.ToString());
-                    HTTPProcessor hp = new HTTPProcessor(clientSocket, _parent);
-                    hp.Process();
-                }
-                catch (Exception ex)
-                {
-                    _parent.Log("Server starting error: " + ex.Message + "\n" + ex.StackTrace);
-                }
-            }
+{
+    try
+    {
+        clientSocket = serverSocket.Accept();
+        _parent.Log("Client accepted:" + clientSocket.RemoteEndPoint.ToString());
+
+        HTTPProcessor hp = new HTTPProcessor(clientSocket, _parent);
+
+        Thread t = new Thread(new ParameterizedThreadStart(ThreadProc));
+        t.Start(new TaskInfo(hp));
+    }
+    catch (Exception ex)
+    {
+        _parent.Log("Server starting error: " + ex.Message + "\n" + ex.StackTrace);
+    }
+}
         }
     }
 }

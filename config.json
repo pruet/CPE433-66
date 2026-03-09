@@ -26,7 +26,8 @@
             "Path" : "clientinfo",
             "Class" : "DNWS.ClientInfoPlugin",
             "Preprocessing" : "false",
-            "Postprocessing" :"false"
+            "Postprocessing" :"false",
+            "Singleton" : "false"
         }
     ]
 }
