@@ -23,6 +23,10 @@
             "Postprocessing" :"false" 
         },
         {
+            "Path" : "pm25",
+            "Class" : "DNWS.PM25Plugin",
+            "Preprocessing" : "false",
+            "Postprocessing" :"false" 
             "Path" : "clientinfo",
             "Class" : "DNWS.ClientInfoPlugin",
             "Preprocessing" : "false",

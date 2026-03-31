@@ -4,6 +4,7 @@ This is a simple web server implemented in .Net/C#. It has plugin/request routin
 
 Required software
 -----------------
+1. .Net Core 7.0 https://www.microsoft.com/net/core
 1. .Net 8.0  https://www.microsoft.com/net
 2. Visual Studio Code https://code.visualstudio.com/ (optional)
 
